@@ -1,0 +1,277 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id            Int       @id @default(autoincrement())
+  username      String    @unique
+  email         String    @unique
+  password      String    // Store hashed password
+  role          UserRole
+  isActive      Boolean   @default(true)
+  lastLogin     DateTime?
+  passwordResetToken String?
+  passwordResetExpiry DateTime?
+  emailVerified Boolean   @default(false)
+  emailVerificationToken String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  tutor         Tutor?    // One-to-one relationship
+  student       Student?  // One-to-one relationship
+  sessions      Session[]
+  
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    Int
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("sessions")
+}
+
+model Tutor {
+  id               Int                @id @default(autoincrement())
+  tutorId          String             @unique
+  firstName        String
+  lastName         String
+  email            String             @unique
+  phone            String
+  dateOfBirth      DateTime
+  status           TutorStatus        @default(ACTIVE)
+  hireDate         DateTime
+  department       String
+  qualification    String
+  experience       String
+  salary           String
+  address          String
+  emergencyContact String
+  emergencyPhone   String
+  rating           Float              @default(0.0)
+  studentsCount    Int                @default(0)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  
+  // Relations
+  user             User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           Int?               @unique
+  specializations  TutorSpecialization[]
+  subjects         TutorSubject[]
+  students         Student[]
+  classes          Class[]
+  schedules        Schedule[]
+  
+  @@map("tutors")
+}
+
+model Specialization {
+  id          Int                     @id @default(autoincrement())
+  name        String                  @unique
+  description String?
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  
+  // Relations
+  tutors      TutorSpecialization[]
+  
+  @@map("specializations")
+}
+
+model Subject {
+  id          Int            @id @default(autoincrement())
+  name        String         @unique
+  description String?
+  department  String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  
+  // Relations
+  tutors      TutorSubject[]
+  classes     Class[]
+  
+  @@map("subjects")
+}
+
+model Student {
+  id              Int       @id @default(autoincrement())
+  studentId       String    @unique
+  firstName       String
+  lastName        String
+  email           String    @unique
+  phone           String?
+  dateOfBirth     DateTime?
+  enrollmentDate  DateTime @default(now())
+  status          StudentStatus @default(ACTIVE)
+  year            Int?      // 1st year, 2nd year, etc.
+  semester        Int?      // Current semester
+  major           String?   // Field of study
+  minor           String?   // Minor field of study
+  gpa             Float?    // Grade Point Average
+  emergencyContact String?
+  emergencyPhone  String?
+  address         String?
+  guardianName    String?   // For international students or emergency contact
+  guardianPhone   String?
+  guardianEmail   String?
+  nationality     String?
+  isInternational Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  user            User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          Int?      @unique
+  tutor           Tutor     @relation(fields: [tutorId], references: [id])
+  tutorId         Int
+  classes         ClassStudent[]
+  
+  @@map("students")
+}
+
+model Class {
+  id              Int       @id @default(autoincrement())
+  classCode       String    @unique  // e.g., "MATH101", "PHYS201"
+  className       String
+  description     String?
+  credits         Int       @default(3)  // Credit hours
+  capacity        Int       @default(30)
+  enrolled        Int       @default(0)  // Current enrollment
+  semester        String    // e.g., "Fall 2024", "Spring 2025"
+  year            Int       // Academic year
+  startDate       DateTime
+  endDate         DateTime?
+  schedule        String    // e.g., "Mon, Wed, Fri 10:00-11:30"
+  location        String?   // Classroom/building
+  prerequisites   String?   // Required courses
+  status          ClassStatus @default(SCHEDULED)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  tutor           Tutor     @relation(fields: [tutorId], references: [id])
+  tutorId         Int
+  subject         Subject   @relation(fields: [subjectId], references: [id])
+  subjectId       Int
+  students        ClassStudent[]
+  schedules       Schedule[]
+  
+  @@map("classes")
+}
+
+model Schedule {
+  id        Int       @id @default(autoincrement())
+  dayOfWeek Int       // 0 = Sunday, 1 = Monday, etc.
+  startTime DateTime  // Time only
+  endTime   DateTime  // Time only
+  location  String?
+  isRecurring Boolean @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  // Relations
+  tutor     Tutor     @relation(fields: [tutorId], references: [id])
+  tutorId   Int
+  class     Class?    @relation(fields: [classId], references: [id])
+  classId   Int?
+  
+  @@map("schedules")
+}
+
+// Junction tables for many-to-many relationships
+model TutorSpecialization {
+  tutor           Tutor          @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  tutorId         Int
+  specialization  Specialization @relation(fields: [specializationId], references: [id], onDelete: Cascade)
+  specializationId Int
+  createdAt       DateTime       @default(now())
+  
+  @@id([tutorId, specializationId])
+  @@map("tutor_specializations")
+}
+
+model TutorSubject {
+  tutor     Tutor   @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  tutorId   Int
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subjectId Int
+  createdAt DateTime @default(now())
+  
+  @@id([tutorId, subjectId])
+  @@map("tutor_subjects")
+}
+
+model ClassStudent {
+  class       Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  classId     Int
+  student     Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId   Int
+  enrolledAt  DateTime @default(now())
+  midtermGrade String?  // A, B, C, D, F or percentage
+  finalGrade   String?  // Final grade for the course
+  attendance   Int?     // Attendance percentage
+  status       EnrollmentStatus @default(ENROLLED)
+  
+  @@id([classId, studentId])
+  @@map("class_students")
+}
+
+// Enums
+enum UserRole {
+  STUDENT
+  TUTOR
+  ADMIN
+}
+
+enum TutorStatus {
+  ACTIVE
+  INACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  GRADUATED
+  DROPPED
+  SUSPENDED
+  TRANSFERRED
+}
+
+enum ClassStatus {
+  SCHEDULED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  POSTPONED
+}
+
+enum EnrollmentStatus {
+  ENROLLED
+  DROPPED
+  COMPLETED
+  FAILED
+  WITHDRAWN
+}

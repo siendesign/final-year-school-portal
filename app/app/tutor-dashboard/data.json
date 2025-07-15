@@ -1,0 +1,195 @@
+{
+  "tutor": {
+    "id": "TUT001",
+    "name": "Dr. Sarah Mitchell",
+    "email": "sarah.mitchell@email.com",
+    "department": "Mathematics",
+    "employeeId": "EMP001",
+    "joinDate": "2020-09-01"
+  },
+  "courses": [
+    {
+      "id": "MATH301",
+      "name": "Advanced Mathematics",
+      "code": "MATH301",
+      "credits": 4,
+      "color": "#3b82f6",
+      "semester": "Fall 2024",
+      "enrolledStudents": 45,
+      "averageAttendance": 93.3,
+      "averageGrade": 87.2,
+      "schedule": [
+        { "day": "Monday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Wednesday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Friday", "time": "09:00-10:30", "room": "Room 101" }
+      ],
+      "recentActivity": [
+        {
+          "type": "assignment",
+          "title": "Calculus Problem Set 3",
+          "dueDate": "2024-01-20",
+          "submitted": 42,
+          "total": 45
+        },
+        { "type": "quiz", "title": "Derivatives Quiz", "date": "2024-01-15", "averageScore": 85.5 }
+      ]
+    },
+    {
+      "id": "MATH201",
+      "name": "Statistics",
+      "code": "MATH201",
+      "credits": 3,
+      "color": "#10b981",
+      "semester": "Fall 2024",
+      "enrolledStudents": 38,
+      "averageAttendance": 89.5,
+      "averageGrade": 82.1,
+      "schedule": [
+        { "day": "Tuesday", "time": "11:00-12:30", "room": "Room 205" },
+        { "day": "Thursday", "time": "11:00-12:30", "room": "Room 205" }
+      ],
+      "recentActivity": [
+        {
+          "type": "assignment",
+          "title": "Statistical Analysis Project",
+          "dueDate": "2024-01-25",
+          "submitted": 35,
+          "total": 38
+        },
+        { "type": "exam", "title": "Midterm Exam", "date": "2024-01-18", "averageScore": 78.9 }
+      ]
+    },
+    {
+      "id": "MATH101",
+      "name": "Basic Calculus",
+      "code": "MATH101",
+      "credits": 4,
+      "color": "#f59e0b",
+      "semester": "Fall 2024",
+      "enrolledStudents": 52,
+      "averageAttendance": 91.2,
+      "averageGrade": 79.8,
+      "schedule": [
+        { "day": "Monday", "time": "14:00-15:30", "room": "Room 301" },
+        { "day": "Wednesday", "time": "14:00-15:30", "room": "Room 301" },
+        { "day": "Friday", "time": "14:00-15:30", "room": "Room 301" }
+      ],
+      "recentActivity": [
+        {
+          "type": "assignment",
+          "title": "Integration Exercises",
+          "dueDate": "2024-01-22",
+          "submitted": 48,
+          "total": 52
+        },
+        { "type": "quiz", "title": "Limits and Continuity", "date": "2024-01-16", "averageScore": 82.3 }
+      ]
+    }
+  ],
+  "todaySchedule": [
+    {
+      "courseId": "MATH301",
+      "courseName": "Advanced Mathematics",
+      "time": "09:00-10:30",
+      "room": "Room 101",
+      "type": "Lecture",
+      "topic": "Differential Equations",
+      "studentsExpected": 45
+    },
+    {
+      "courseId": "MATH101",
+      "courseName": "Basic Calculus",
+      "time": "14:00-15:30",
+      "room": "Room 301",
+      "type": "Tutorial",
+      "topic": "Integration by Parts",
+      "studentsExpected": 52
+    }
+  ],
+  "pendingTasks": [
+    {
+      "id": 1,
+      "type": "grading",
+      "title": "Grade Calculus Midterm Exams",
+      "course": "MATH101",
+      "dueDate": "2024-01-20",
+      "priority": "high",
+      "count": 52
+    },
+    {
+      "id": 2,
+      "type": "assignment",
+      "title": "Review Statistics Projects",
+      "course": "MATH201",
+      "dueDate": "2024-01-25",
+      "priority": "medium",
+      "count": 35
+    },
+    {
+      "id": 3,
+      "type": "preparation",
+      "title": "Prepare Advanced Math Lecture",
+      "course": "MATH301",
+      "dueDate": "2024-01-19",
+      "priority": "high",
+      "count": 1
+    },
+    {
+      "id": 4,
+      "type": "meeting",
+      "title": "Department Faculty Meeting",
+      "course": "General",
+      "dueDate": "2024-01-21",
+      "priority": "medium",
+      "count": 1
+    }
+  ],
+  "studentPerformance": [
+    { "week": "Week 1", "attendance": 95, "averageGrade": 85 },
+    { "week": "Week 2", "attendance": 92, "averageGrade": 87 },
+    { "week": "Week 3", "attendance": 89, "averageGrade": 84 },
+    { "week": "Week 4", "attendance": 94, "averageGrade": 88 },
+    { "week": "Week 5", "attendance": 91, "averageGrade": 86 },
+    { "week": "Week 6", "attendance": 93, "averageGrade": 89 },
+    { "week": "Week 7", "attendance": 88, "averageGrade": 83 },
+    { "week": "Week 8", "attendance": 96, "averageGrade": 90 }
+  ],
+  "recentStudentActivity": [
+    {
+      "studentName": "John Doe",
+      "studentId": "STU001",
+      "course": "MATH301",
+      "activity": "Submitted Assignment",
+      "title": "Calculus Problem Set 3",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "status": "completed"
+    },
+    {
+      "studentName": "Emily Johnson",
+      "studentId": "STU002",
+      "course": "MATH201",
+      "activity": "Missed Class",
+      "title": "Statistics Lecture",
+      "timestamp": "2024-01-15T11:00:00Z",
+      "status": "absent"
+    },
+    {
+      "studentName": "Michael Brown",
+      "studentId": "STU003",
+      "course": "MATH101",
+      "activity": "Requested Help",
+      "title": "Integration Problems",
+      "timestamp": "2024-01-15T15:45:00Z",
+      "status": "pending"
+    },
+    {
+      "studentName": "Sarah Davis",
+      "studentId": "STU004",
+      "course": "MATH301",
+      "activity": "Excellent Quiz Score",
+      "title": "Derivatives Quiz - 98%",
+      "timestamp": "2024-01-15T09:15:00Z",
+      "status": "excellent"
+    }
+  ]
+}

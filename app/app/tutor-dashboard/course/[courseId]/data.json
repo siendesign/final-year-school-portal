@@ -1,0 +1,253 @@
+{
+  "course": {
+    "id": "MATH301",
+    "name": "Advanced Mathematics",
+    "code": "MATH301",
+    "credits": 4,
+    "color": "#3b82f6",
+    "semester": "Fall 2024",
+    "description": "An advanced course covering differential equations, linear algebra, and complex analysis. Students will develop strong analytical and problem-solving skills through theoretical concepts and practical applications.",
+    "prerequisites": ["MATH201", "MATH101"],
+    "textbook": "Advanced Mathematical Methods by Johnson & Smith (4th Edition)",
+    "syllabus": "/documents/MATH301_syllabus.pdf",
+    "enrolledStudents": 45,
+    "maxCapacity": 50,
+    "averageAttendance": 93.3,
+    "averageGrade": 87.2,
+    "passingRate": 94.4,
+    "schedule": [
+      { "day": "Monday", "time": "09:00-10:30", "room": "Room 101", "type": "Lecture" },
+      { "day": "Wednesday", "time": "09:00-10:30", "room": "Room 101", "type": "Lecture" },
+      { "day": "Friday", "time": "09:00-10:30", "room": "Room 101", "type": "Tutorial" }
+    ],
+    "officeHours": [
+      { "day": "Tuesday", "time": "14:00-16:00", "location": "Office 205" },
+      { "day": "Thursday", "time": "14:00-16:00", "location": "Office 205" }
+    ]
+  },
+  "students": [
+    {
+      "id": "STU001",
+      "studentId": "STU001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@email.com",
+      "currentGrade": 92.5,
+      "attendance": 95.6,
+      "lastActivity": "2024-01-15T10:30:00Z",
+      "status": "Active",
+      "assignments": {
+        "submitted": 8,
+        "total": 9,
+        "averageScore": 89.2
+      },
+      "quizzes": {
+        "completed": 4,
+        "total": 4,
+        "averageScore": 94.5
+      },
+      "exams": {
+        "completed": 1,
+        "total": 2,
+        "averageScore": 88.0
+      }
+    },
+    {
+      "id": "STU002",
+      "studentId": "STU002",
+      "firstName": "Emily",
+      "lastName": "Johnson",
+      "email": "emily.johnson@email.com",
+      "currentGrade": 78.3,
+      "attendance": 87.8,
+      "lastActivity": "2024-01-14T15:45:00Z",
+      "status": "At Risk",
+      "assignments": {
+        "submitted": 6,
+        "total": 9,
+        "averageScore": 75.1
+      },
+      "quizzes": {
+        "completed": 3,
+        "total": 4,
+        "averageScore": 82.3
+      },
+      "exams": {
+        "completed": 1,
+        "total": 2,
+        "averageScore": 76.0
+      }
+    },
+    {
+      "id": "STU003",
+      "studentId": "STU003",
+      "firstName": "Michael",
+      "lastName": "Brown",
+      "email": "michael.brown@email.com",
+      "currentGrade": 85.7,
+      "attendance": 91.1,
+      "lastActivity": "2024-01-15T09:15:00Z",
+      "status": "Active",
+      "assignments": {
+        "submitted": 8,
+        "total": 9,
+        "averageScore": 83.4
+      },
+      "quizzes": {
+        "completed": 4,
+        "total": 4,
+        "averageScore": 87.8
+      },
+      "exams": {
+        "completed": 1,
+        "total": 2,
+        "averageScore": 85.0
+      }
+    },
+    {
+      "id": "STU004",
+      "studentId": "STU004",
+      "firstName": "Sarah",
+      "lastName": "Davis",
+      "email": "sarah.davis@email.com",
+      "currentGrade": 96.2,
+      "attendance": 98.9,
+      "lastActivity": "2024-01-15T11:20:00Z",
+      "status": "Excellent",
+      "assignments": {
+        "submitted": 9,
+        "total": 9,
+        "averageScore": 95.8
+      },
+      "quizzes": {
+        "completed": 4,
+        "total": 4,
+        "averageScore": 97.5
+      },
+      "exams": {
+        "completed": 1,
+        "total": 2,
+        "averageScore": 94.0
+      }
+    },
+    {
+      "id": "STU005",
+      "studentId": "STU005",
+      "firstName": "David",
+      "lastName": "Wilson",
+      "email": "david.wilson@email.com",
+      "currentGrade": 72.1,
+      "attendance": 82.2,
+      "lastActivity": "2024-01-13T14:30:00Z",
+      "status": "Needs Attention",
+      "assignments": {
+        "submitted": 5,
+        "total": 9,
+        "averageScore": 68.9
+      },
+      "quizzes": {
+        "completed": 3,
+        "total": 4,
+        "averageScore": 74.2
+      },
+      "exams": {
+        "completed": 1,
+        "total": 2,
+        "averageScore": 70.0
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ASSIGN001",
+      "title": "Differential Equations Problem Set",
+      "type": "Assignment",
+      "dueDate": "2024-01-20",
+      "totalPoints": 100,
+      "status": "Active",
+      "submissions": 42,
+      "totalStudents": 45,
+      "averageScore": 85.3,
+      "description": "Solve complex differential equations using various methods including separation of variables and integrating factors."
+    },
+    {
+      "id": "QUIZ001",
+      "title": "Linear Algebra Quiz",
+      "type": "Quiz",
+      "dueDate": "2024-01-18",
+      "totalPoints": 50,
+      "status": "Completed",
+      "submissions": 44,
+      "totalStudents": 45,
+      "averageScore": 89.7,
+      "description": "Test understanding of matrix operations, eigenvalues, and eigenvectors."
+    },
+    {
+      "id": "EXAM001",
+      "title": "Midterm Examination",
+      "type": "Exam",
+      "dueDate": "2024-01-25",
+      "totalPoints": 200,
+      "status": "Scheduled",
+      "submissions": 0,
+      "totalStudents": 45,
+      "averageScore": 0,
+      "description": "Comprehensive examination covering all topics from weeks 1-8."
+    },
+    {
+      "id": "ASSIGN002",
+      "title": "Complex Analysis Project",
+      "type": "Project",
+      "dueDate": "2024-01-30",
+      "totalPoints": 150,
+      "status": "Active",
+      "submissions": 12,
+      "totalStudents": 45,
+      "averageScore": 0,
+      "description": "Research project on applications of complex analysis in engineering and physics."
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ANN001",
+      "title": "Midterm Exam Schedule",
+      "content": "The midterm examination will be held on January 25th at 9:00 AM in Room 101. Please bring your student ID and calculator.",
+      "date": "2024-01-15",
+      "priority": "high",
+      "pinned": true
+    },
+    {
+      "id": "ANN002",
+      "title": "Office Hours Change",
+      "content": "Office hours for this week will be moved to Wednesday 2-4 PM due to department meeting on Thursday.",
+      "date": "2024-01-14",
+      "priority": "medium",
+      "pinned": false
+    },
+    {
+      "id": "ANN003",
+      "title": "Additional Resources Available",
+      "content": "I've uploaded additional practice problems and solution guides to the course portal. Check the Resources section.",
+      "date": "2024-01-12",
+      "priority": "low",
+      "pinned": false
+    }
+  ],
+  "gradeDistribution": [
+    { "grade": "A", "count": 12, "percentage": 26.7 },
+    { "grade": "B", "count": 18, "percentage": 40.0 },
+    { "grade": "C", "count": 10, "percentage": 22.2 },
+    { "grade": "D", "count": 3, "percentage": 6.7 },
+    { "grade": "F", "count": 2, "percentage": 4.4 }
+  ],
+  "attendanceData": [
+    { "week": "Week 1", "present": 44, "absent": 1, "percentage": 97.8 },
+    { "week": "Week 2", "present": 43, "absent": 2, "percentage": 95.6 },
+    { "week": "Week 3", "present": 41, "absent": 4, "percentage": 91.1 },
+    { "week": "Week 4", "present": 45, "absent": 0, "percentage": 100.0 },
+    { "week": "Week 5", "present": 42, "absent": 3, "percentage": 93.3 },
+    { "week": "Week 6", "present": 43, "absent": 2, "percentage": 95.6 },
+    { "week": "Week 7", "present": 40, "absent": 5, "percentage": 88.9 },
+    { "week": "Week 8", "present": 44, "absent": 1, "percentage": 97.8 }
+  ]
+}
