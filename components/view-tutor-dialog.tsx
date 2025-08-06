@@ -24,10 +24,10 @@ import {
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
-import type { tutorSchema } from "./tutors-table"
+import type { tutorSchema, TutorSchema } from "./tutors-table"
 import type { z } from "zod"
 
-type Tutor = z.infer<typeof tutorSchema>
+type Tutor = z.infer<typeof TutorSchema>
 
 interface ViewTutorDialogProps {
   tutor: Tutor
@@ -51,7 +51,7 @@ export function ViewTutorDialog({ tutor, children }: ViewTutorDialogProps) {
 
         <div className="space-y-6">
           <div className="flex items-center gap-4">
-            <Badge
+            {/* <Badge
               variant={tutor.status === "Active" ? "default" : "secondary"}
               className={
                 tutor.status === "Active"
@@ -62,7 +62,7 @@ export function ViewTutorDialog({ tutor, children }: ViewTutorDialogProps) {
               }
             >
               {tutor.status}
-            </Badge>
+            </Badge> */}
             <Badge variant="outline">{tutor.department}</Badge>
             <div className="flex items-center gap-1">
               <StarIcon className="h-4 w-4 fill-yellow-400 text-yellow-400" />
@@ -163,7 +163,7 @@ export function ViewTutorDialog({ tutor, children }: ViewTutorDialogProps) {
               </div>
             </div>
 
-            <div>
+            {/* <div>
               <Label className="text-sm font-medium text-muted-foreground">
                 Specializations ({tutor.specialization.length})
               </Label>
@@ -174,7 +174,7 @@ export function ViewTutorDialog({ tutor, children }: ViewTutorDialogProps) {
                   </Badge>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </DialogContent>

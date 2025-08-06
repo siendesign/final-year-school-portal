@@ -4,7 +4,7 @@ import {
   BellIcon,
   LogOutIcon,
   MoreVerticalIcon,
-  UserCircleIcon
+  UserCircleIcon,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -24,6 +24,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth";
 
 export function NavUser({
   user,
@@ -31,15 +32,21 @@ export function NavUser({
   user: {
     name: string;
     email: string;
-    avatar: string;
   };
 }) {
   const { isMobile } = useSidebar();
   const router = useRouter(); // Initialize the router
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     // Perform any logout logic here (e.g., clearing session, cookies, etc.)
-    router.push("/login"); // Redirect to the login page
+    try {
+      await authClient.logout();
+      // onLogout();
+    } catch (err) {
+      console.error("Logout error:", err);
+    } finally {
+      router.push("/login"); // Redirect to the login page
+    }
   };
 
   return (
@@ -52,8 +59,9 @@ export function NavUser({
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg grayscale">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg uppercase">
+                  {user.name.charAt(0)}
+                </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -73,8 +81,9 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">
+                    {user.name.charAt(0)}
+                  </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
@@ -86,7 +95,9 @@ export function NavUser({
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => router.push("/app/change-password")}
+              >
                 <UserCircleIcon />
                 Account
               </DropdownMenuItem>

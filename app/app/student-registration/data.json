@@ -1,0 +1,244 @@
+{
+  "programs": [
+    {
+      "id": "CS",
+      "name": "Computer Science",
+      "description": "Comprehensive program covering software development, algorithms, and computer systems",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Engineering & Technology"
+    },
+    {
+      "id": "MATH",
+      "name": "Mathematics",
+      "description": "Advanced mathematical concepts, analysis, and applications",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Sciences"
+    },
+    {
+      "id": "PHYS",
+      "name": "Physics",
+      "description": "Theoretical and experimental physics with laboratory experience",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Sciences"
+    },
+    {
+      "id": "ENG",
+      "name": "English Literature",
+      "description": "Literary analysis, creative writing, and communication skills",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Humanities"
+    },
+    {
+      "id": "BUS",
+      "name": "Business Administration",
+      "description": "Management, finance, marketing, and entrepreneurship",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Business"
+    },
+    {
+      "id": "CHEM",
+      "name": "Chemistry",
+      "description": "Organic, inorganic, and physical chemistry with lab work",
+      "duration": "4 years",
+      "credits": 120,
+      "department": "Sciences"
+    }
+  ],
+  "availableCourses": [
+    {
+      "id": "MATH101",
+      "name": "Basic Calculus",
+      "code": "MATH101",
+      "credits": 4,
+      "instructor": "Dr. Sarah Mitchell",
+      "description": "Introduction to differential and integral calculus",
+      "prerequisites": [],
+      "maxStudents": 50,
+      "enrolledStudents": 35,
+      "schedule": [
+        { "day": "Monday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Wednesday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Friday", "time": "09:00-10:30", "room": "Room 101" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Mathematics",
+      "level": "Beginner",
+      "programs": ["CS", "MATH", "PHYS", "ENG"]
+    },
+    {
+      "id": "MATH201",
+      "name": "Advanced Mathematics",
+      "code": "MATH201",
+      "credits": 4,
+      "instructor": "Dr. Sarah Mitchell",
+      "description": "Advanced calculus, linear algebra, and differential equations",
+      "prerequisites": ["MATH101"],
+      "maxStudents": 45,
+      "enrolledStudents": 32,
+      "schedule": [
+        { "day": "Tuesday", "time": "10:00-11:30", "room": "Room 205" },
+        { "day": "Thursday", "time": "10:00-11:30", "room": "Room 205" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Mathematics",
+      "level": "Intermediate",
+      "programs": ["CS", "MATH", "PHYS"]
+    },
+    {
+      "id": "CS101",
+      "name": "Introduction to Programming",
+      "code": "CS101",
+      "credits": 4,
+      "instructor": "Dr. David Wilson",
+      "description": "Fundamentals of programming using Python",
+      "prerequisites": [],
+      "maxStudents": 60,
+      "enrolledStudents": 45,
+      "schedule": [
+        { "day": "Monday", "time": "14:00-15:30", "room": "Computer Lab" },
+        { "day": "Wednesday", "time": "14:00-15:30", "room": "Computer Lab" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Computer Science",
+      "level": "Beginner",
+      "programs": ["CS"]
+    },
+    {
+      "id": "CS201",
+      "name": "Data Structures",
+      "code": "CS201",
+      "credits": 4,
+      "instructor": "Dr. David Wilson",
+      "description": "Arrays, linked lists, trees, graphs, and algorithms",
+      "prerequisites": ["CS101"],
+      "maxStudents": 50,
+      "enrolledStudents": 28,
+      "schedule": [
+        { "day": "Tuesday", "time": "13:00-14:30", "room": "Computer Lab" },
+        { "day": "Thursday", "time": "13:00-14:30", "room": "Computer Lab" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Computer Science",
+      "level": "Intermediate",
+      "programs": ["CS"]
+    },
+    {
+      "id": "PHYS101",
+      "name": "General Physics I",
+      "code": "PHYS101",
+      "credits": 4,
+      "instructor": "Prof. Michael Johnson",
+      "description": "Mechanics, thermodynamics, and wave motion",
+      "prerequisites": ["MATH101"],
+      "maxStudents": 40,
+      "enrolledStudents": 30,
+      "schedule": [
+        { "day": "Monday", "time": "11:00-12:30", "room": "Physics Lab" },
+        { "day": "Wednesday", "time": "11:00-12:30", "room": "Physics Lab" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Physics",
+      "level": "Beginner",
+      "programs": ["PHYS", "CS"]
+    },
+    {
+      "id": "PHYS201",
+      "name": "General Physics II",
+      "code": "PHYS201",
+      "credits": 4,
+      "instructor": "Prof. Michael Johnson",
+      "description": "Electricity, magnetism, and modern physics",
+      "prerequisites": ["PHYS101"],
+      "maxStudents": 35,
+      "enrolledStudents": 22,
+      "schedule": [
+        { "day": "Tuesday", "time": "15:00-16:30", "room": "Physics Lab" },
+        { "day": "Thursday", "time": "15:00-16:30", "room": "Physics Lab" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Physics",
+      "level": "Intermediate",
+      "programs": ["PHYS"]
+    },
+    {
+      "id": "ENG101",
+      "name": "English Composition",
+      "code": "ENG101",
+      "credits": 3,
+      "instructor": "Ms. Jennifer Brown",
+      "description": "Academic writing, research, and communication skills",
+      "prerequisites": [],
+      "maxStudents": 30,
+      "enrolledStudents": 25,
+      "schedule": [
+        { "day": "Monday", "time": "13:00-14:30", "room": "Room 301" },
+        { "day": "Friday", "time": "13:00-14:30", "room": "Room 301" }
+      ],
+      "semester": "Fall 2024",
+      "department": "English",
+      "level": "Beginner",
+      "programs": ["ENG", "BUS", "CS", "MATH", "PHYS", "CHEM"]
+    },
+    {
+      "id": "CHEM101",
+      "name": "General Chemistry",
+      "code": "CHEM101",
+      "credits": 4,
+      "instructor": "Ms. Amanda Davis",
+      "description": "Atomic structure, bonding, and chemical reactions",
+      "prerequisites": [],
+      "maxStudents": 40,
+      "enrolledStudents": 32,
+      "schedule": [
+        { "day": "Tuesday", "time": "09:00-10:30", "room": "Chemistry Lab" },
+        { "day": "Thursday", "time": "09:00-10:30", "room": "Chemistry Lab" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Chemistry",
+      "level": "Beginner",
+      "programs": ["CHEM", "PHYS"]
+    },
+    {
+      "id": "BUS101",
+      "name": "Introduction to Business",
+      "code": "BUS101",
+      "credits": 3,
+      "instructor": "Prof. Robert Garcia",
+      "description": "Business fundamentals, management, and economics",
+      "prerequisites": [],
+      "maxStudents": 50,
+      "enrolledStudents": 38,
+      "schedule": [
+        { "day": "Wednesday", "time": "15:00-16:30", "room": "Room 401" },
+        { "day": "Friday", "time": "15:00-16:30", "room": "Room 401" }
+      ],
+      "semester": "Fall 2024",
+      "department": "Business",
+      "level": "Beginner",
+      "programs": ["BUS"]
+    }
+  ],
+  "semesters": [
+    {
+      "id": "FALL2024",
+      "name": "Fall 2024",
+      "startDate": "2024-08-26",
+      "endDate": "2024-12-15",
+      "registrationDeadline": "2024-08-20",
+      "current": true
+    },
+    {
+      "id": "SPRING2025",
+      "name": "Spring 2025",
+      "startDate": "2025-01-15",
+      "endDate": "2025-05-10",
+      "registrationDeadline": "2025-01-10",
+      "current": false
+    }
+  ]
+}

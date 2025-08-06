@@ -1,0 +1,123 @@
+{
+  "student": {
+    "id": "STU001",
+    "name": "John Doe",
+    "email": "john.doe@email.com",
+    "grade": "12",
+    "semester": "Fall 2024"
+  },
+  "courses": [
+    {
+      "id": "MATH301",
+      "name": "Advanced Mathematics",
+      "instructor": "Dr. Sarah Mitchell",
+      "credits": 4,
+      "color": "#3b82f6",
+      "totalClasses": 45,
+      "attendedClasses": 42,
+      "schedule": [
+        { "day": "Monday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Wednesday", "time": "09:00-10:30", "room": "Room 101" },
+        { "day": "Friday", "time": "09:00-10:30", "room": "Room 101" }
+      ]
+    },
+    {
+      "id": "PHYS201",
+      "name": "Physics",
+      "instructor": "Prof. Michael Johnson",
+      "credits": 4,
+      "color": "#10b981",
+      "totalClasses": 40,
+      "attendedClasses": 35,
+      "schedule": [
+        { "day": "Tuesday", "time": "10:00-11:30", "room": "Lab 201" },
+        { "day": "Thursday", "time": "10:00-11:30", "room": "Lab 201" }
+      ]
+    },
+    {
+      "id": "CHEM101",
+      "name": "Chemistry",
+      "instructor": "Ms. Amanda Davis",
+      "credits": 3,
+      "color": "#f59e0b",
+      "totalClasses": 36,
+      "attendedClasses": 33,
+      "schedule": [
+        { "day": "Monday", "time": "14:00-15:30", "room": "Lab 301" },
+        { "day": "Wednesday", "time": "14:00-15:30", "room": "Lab 301" }
+      ]
+    },
+    {
+      "id": "ENG201",
+      "name": "English Literature",
+      "instructor": "Ms. Jennifer Brown",
+      "credits": 3,
+      "color": "#8b5cf6",
+      "totalClasses": 30,
+      "attendedClasses": 28,
+      "schedule": [
+        { "day": "Tuesday", "time": "13:00-14:30", "room": "Room 205" },
+        { "day": "Friday", "time": "13:00-14:30", "room": "Room 205" }
+      ]
+    },
+    {
+      "id": "HIST101",
+      "name": "World History",
+      "instructor": "Prof. Robert Garcia",
+      "credits": 3,
+      "color": "#ef4444",
+      "totalClasses": 32,
+      "attendedClasses": 30,
+      "schedule": [{ "day": "Thursday", "time": "15:00-16:30", "room": "Room 102" }]
+    },
+    {
+      "id": "CS101",
+      "name": "Computer Science",
+      "instructor": "Dr. David Wilson",
+      "credits": 4,
+      "color": "#06b6d4",
+      "totalClasses": 42,
+      "attendedClasses": 40,
+      "schedule": [
+        { "day": "Monday", "time": "11:00-12:30", "room": "Computer Lab" },
+        { "day": "Thursday", "time": "11:00-12:30", "room": "Computer Lab" }
+      ]
+    }
+  ],
+  "weeklyAttendance": [
+    { "week": "Week 1", "attended": 18, "total": 20 },
+    { "week": "Week 2", "attended": 19, "total": 20 },
+    { "week": "Week 3", "attended": 17, "total": 20 },
+    { "week": "Week 4", "attended": 20, "total": 20 },
+    { "week": "Week 5", "attended": 18, "total": 20 },
+    { "week": "Week 6", "attended": 19, "total": 20 },
+    { "week": "Week 7", "attended": 16, "total": 20 },
+    { "week": "Week 8", "attended": 20, "total": 20 }
+  ],
+  "upcomingClasses": [
+    {
+      "courseId": "MATH301",
+      "courseName": "Advanced Mathematics",
+      "time": "09:00-10:30",
+      "room": "Room 101",
+      "date": "2024-01-15",
+      "instructor": "Dr. Sarah Mitchell"
+    },
+    {
+      "courseId": "CS101",
+      "courseName": "Computer Science",
+      "time": "11:00-12:30",
+      "room": "Computer Lab",
+      "date": "2024-01-15",
+      "instructor": "Dr. David Wilson"
+    },
+    {
+      "courseId": "CHEM101",
+      "courseName": "Chemistry",
+      "time": "14:00-15:30",
+      "room": "Lab 301",
+      "date": "2024-01-15",
+      "instructor": "Ms. Amanda Davis"
+    }
+  ]
+}

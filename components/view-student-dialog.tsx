@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { CalendarIcon, MailIcon, PhoneIcon, UserIcon } from "lucide-react"
+import * as React from "react";
+import { CalendarIcon, MailIcon, PhoneIcon, UserIcon } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -11,22 +11,25 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 
-import type { studentSchema } from "./students-table"
-import type { z } from "zod"
+import type { studentSchema } from "./students-table";
+import type { z } from "zod";
 
-type Student = z.infer<typeof studentSchema>
+type Student = z.infer<typeof studentSchema>;
 
 interface ViewStudentDialogProps {
-  student: Student
-  children: React.ReactNode
+  student: Student;
+  children: React.ReactNode;
 }
 
-export function ViewStudentDialog({ student, children }: ViewStudentDialogProps) {
-  const [open, setOpen] = React.useState(false)
+export function ViewStudentDialog({
+  student,
+  children,
+}: ViewStudentDialogProps) {
+  const [open, setOpen] = React.useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -45,7 +48,9 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
             <Badge
               variant={student.status === "Active" ? "default" : "secondary"}
               className={
-                student.status === "Active" ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300" : ""
+                student.status === "Active"
+                  ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+                  : ""
               }
             >
               {student.status}
@@ -58,7 +63,9 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-4">
               <div>
-                <Label className="text-sm font-medium text-muted-foreground">Contact Information</Label>
+                <Label className="text-sm font-medium text-muted-foreground">
+                  Contact Information
+                </Label>
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center gap-2">
                     <MailIcon className="h-4 w-4 text-muted-foreground" />
@@ -66,17 +73,26 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
                   </div>
                   <div className="flex items-center gap-2">
                     <PhoneIcon className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">{student.phone}</span>
+                    <span className="text-sm">
+                      {student.phone === null ? "N/A" : student.phone}
+                    </span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <Label className="text-sm font-medium text-muted-foreground">Personal Information</Label>
+                <Label className="text-sm font-medium text-muted-foreground">
+                  Personal Information
+                </Label>
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center gap-2">
                     <CalendarIcon className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Born: {new Date(student.dateOfBirth).toLocaleDateString()}</span>
+                    <span className="text-sm">
+                      Born:{" "}
+                      {student.dateOfBirth === null
+                        ? "N/A"
+                        : new Date(student.dateOfBirth).toLocaleDateString()}
+                    </span>
                   </div>
                   <div className="text-sm">
                     <span className="text-muted-foreground">Enrolled: </span>
@@ -88,7 +104,9 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
 
             <div className="space-y-4">
               <div>
-                <Label className="text-sm font-medium text-muted-foreground">Guardian Information</Label>
+                <Label className="text-sm font-medium text-muted-foreground">
+                  Guardian Information
+                </Label>
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center gap-2">
                     <UserIcon className="h-4 w-4 text-muted-foreground" />
@@ -102,7 +120,15 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
               </div>
 
               <div>
-                <Label className="text-sm font-medium text-muted-foreground">Address</Label>
+                <Label className="text-sm font-medium text-muted-foreground">
+                  Address
+                </Label>
+                <p className="mt-2 text-sm">{student.address}</p>
+              </div>
+              <div>
+                <Label className="text-sm font-medium text-muted-foreground">
+                  Address
+                </Label>
                 <p className="mt-2 text-sm">{student.address}</p>
               </div>
             </div>
@@ -111,7 +137,9 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
           <Separator />
 
           <div>
-            <Label className="text-sm font-medium text-muted-foreground">Subjects ({student.subjects.length})</Label>
+            <Label className="text-sm font-medium text-muted-foreground">
+              Subjects ({student.subjects.length})
+            </Label>
             <div className="mt-2 flex flex-wrap gap-2">
               {student.subjects.map((subject) => (
                 <Badge key={subject} variant="outline">
@@ -121,7 +149,8 @@ export function ViewStudentDialog({ student, children }: ViewStudentDialogProps)
             </div>
           </div>
         </div>
+        <div className="">{JSON.stringify(student, null, 2)}</div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

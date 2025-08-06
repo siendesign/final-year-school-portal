@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/toaster";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <SiteHeader />
 
         {children}
+        <Toaster/>
       </SidebarInset>
     </SidebarProvider>
   );

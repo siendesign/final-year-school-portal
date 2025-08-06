@@ -60,9 +60,12 @@ model Tutor {
   email            String             @unique
   phone            String
   dateOfBirth      DateTime
+  gender          String? 
+  nationality     String?
   status           TutorStatus        @default(ACTIVE)
   hireDate         DateTime
   department       String
+  departmentId     Int? 
   qualification    String
   experience       String
   salary           String
@@ -77,14 +80,17 @@ model Tutor {
   // Relations
   user             User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId           Int?               @unique
+  departmentRef    Department?        @relation(fields: [departmentId], references: [id])
   specializations  TutorSpecialization[]
   subjects         TutorSubject[]
-  students         Student[]
+  students         TutorStudent[]     // Changed to many-to-many through junction table
   classes          Class[]
   schedules        Schedule[]
+  tutoringAttendance Attendance[]     // Attendance for tutoring sessions
   
   @@map("tutors")
 }
+
 
 model Specialization {
   id          Int                     @id @default(autoincrement())
@@ -104,12 +110,15 @@ model Subject {
   name        String         @unique
   description String?
   department  String?
+  departmentId Int?
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
   
   // Relations
   tutors      TutorSubject[]
   classes     Class[]
+  departmentRef Department?   @relation(fields: [departmentId], references: [id])
+
   
   @@map("subjects")
 }
@@ -121,6 +130,7 @@ model Student {
   lastName        String
   email           String    @unique
   phone           String?
+  gender          String?   //
   dateOfBirth     DateTime?
   enrollmentDate  DateTime @default(now())
   status          StudentStatus @default(ACTIVE)
@@ -143,13 +153,35 @@ model Student {
   // Relations
   user            User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId          Int?      @unique
-  tutor           Tutor     @relation(fields: [tutorId], references: [id])
-  tutorId         Int
+  tutors          TutorStudent[] // Changed to many-to-many through junction table
   classes         ClassStudent[]
+  attendanceRecords Attendance[]
   
   @@map("students")
 }
 
+
+model Department {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  code        String   @unique
+  description String
+  head        String   // Department head name
+  email       String   @unique
+  phone       String
+  location    String
+  established String   // Year established
+  status      DepartmentStatus @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  tutors      Tutor[]  // A department can have many tutors
+  subjects    Subject[] // A department can have many subjects
+  classes     Class[]  // A department can have many classes
+  
+  @@map("departments")
+}
 model Class {
   id              Int       @id @default(autoincrement())
   classCode       String    @unique  // e.g., "MATH101", "PHYS201"
@@ -168,14 +200,18 @@ model Class {
   status          ClassStatus @default(SCHEDULED)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+
   
   // Relations
-  tutor           Tutor     @relation(fields: [tutorId], references: [id])
-  tutorId         Int
+  tutor           Tutor?    @relation(fields: [tutorId], references: [id])
+  tutorId         Int?
   subject         Subject   @relation(fields: [subjectId], references: [id])
   subjectId       Int
+  department      Department? @relation(fields: [departmentId], references: [id])
+  departmentId    Int?
   students        ClassStudent[]
   schedules       Schedule[]
+  attendanceRecords Attendance[]
   
   @@map("classes")
 }
@@ -185,6 +221,7 @@ model Schedule {
   dayOfWeek Int       // 0 = Sunday, 1 = Monday, etc.
   startTime DateTime  // Time only
   endTime   DateTime  // Time only
+  duration  Int?
   location  String?
   isRecurring Boolean @default(true)
   createdAt DateTime  @default(now())
@@ -222,6 +259,46 @@ model TutorSubject {
   @@map("tutor_subjects")
 }
 
+// New junction table for many-to-many relationship between tutors and students
+model TutorStudent {
+  tutor       Tutor    @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  tutorId     Int
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId   Int
+  assignedAt  DateTime @default(now())
+  isActive    Boolean  @default(true)
+  subject     String?  // Optional: specify which subject this tutoring relationship is for
+  notes       String?  // Optional: any notes about this tutoring relationship
+  
+  @@id([tutorId, studentId])
+  @@map("tutor_students")
+}
+
+// Attendance tracking model
+model Attendance {
+  id          Int              @id @default(autoincrement())
+  date        DateTime         // Date of the session/class
+  status      AttendanceStatus @default(PRESENT)
+  markedAt    DateTime         @default(now())
+  markedBy    String?          // Who marked the attendance (tutor ID, admin ID, etc.)
+  notes       String?          // Optional notes about attendance
+  type        AttendanceType   // CLASS, TUTORING_SESSION, etc.
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  
+  // Relations
+  student     Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId   Int
+  class       Class?           @relation(fields: [classId], references: [id], onDelete: Cascade)
+  classId     Int?             // Optional: for class attendance
+  tutor       Tutor?           @relation(fields: [tutorId], references: [id])
+  tutorId     Int?             // Optional: for tutoring session attendance
+  
+  // Ensure unique attendance record per student per session
+  @@unique([studentId, classId, tutorId, date, type])
+  @@map("attendance")
+}
+
 model ClassStudent {
   class       Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
   classId     Int
@@ -230,7 +307,7 @@ model ClassStudent {
   enrolledAt  DateTime @default(now())
   midtermGrade String?  // A, B, C, D, F or percentage
   finalGrade   String?  // Final grade for the course
-  attendance   Int?     // Attendance percentage
+  attendancePercentage Int?     // Overall attendance percentage for the class
   status       EnrollmentStatus @default(ENROLLED)
   
   @@id([classId, studentId])
@@ -274,4 +351,28 @@ enum EnrollmentStatus {
   COMPLETED
   FAILED
   WITHDRAWN
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+  PARTIAL       // For partial attendance (left early, came late)
+}
+
+enum AttendanceType {
+  CLASS         // Regular class attendance
+  TUTORING_SESSION  // One-on-one or group tutoring
+  EXAM          // Exam attendance
+  LAB_SESSION   // Laboratory session
+  WORKSHOP      // Workshop or seminar
+  FIELD_TRIP    // Educational field trip
+  ONLINE_SESSION // Virtual/online session
+  MAKEUP_SESSION // Makeup class or tutoring
+}
+
+enum DepartmentStatus {
+  ACTIVE
+  INACTIVE
 }

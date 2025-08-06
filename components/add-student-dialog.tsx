@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { CalendarIcon } from "lucide-react"
-import { toast } from "sonner"
+import * as React from "react";
+import { CalendarIcon } from "lucide-react";
+import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Dialog,
   DialogContent,
@@ -14,13 +14,25 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import { log } from "util";
+import { addStudentApi } from "@/controllers/students";
 
 const subjects = [
   "Mathematics",
@@ -35,38 +47,70 @@ const subjects = [
   "Music",
   "Economics",
   "Psychology",
-]
+];
 
 interface AddStudentDialogProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function AddStudentDialog({ children }: AddStudentDialogProps) {
-  const [open, setOpen] = React.useState(false)
-  const [isLoading, setIsLoading] = React.useState(false)
-  const [date, setDate] = React.useState<Date>()
-  const [selectedSubjects, setSelectedSubjects] = React.useState<string[]>([])
+  const [open, setOpen] = React.useState(false);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [date, setDate] = React.useState<Date>();
+  const [selectedSubjects, setSelectedSubjects] = React.useState<string[]>([]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsLoading(true)
+    e.preventDefault();
+    setIsLoading(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
 
-    toast.success("Student added successfully!")
-    setIsLoading(false)
-    setOpen(false)
+      const firstName = formData.get("firstName") as string;
+      const lastName = formData.get("lastName") as string;
+      const otherName = formData.get("otherName") as string;
+      const email = formData.get("email") as string;
+      const phone = formData.get("phone") as string;
+      const password = "student@123"; // Default password, can be changed later
 
-    // Reset form
-    e.currentTarget.reset()
-    setDate(undefined)
-    setSelectedSubjects([])
-  }
+      console.log("Submitting student data:", formData);
+      const { success, message, data, error, details } = await addStudentApi({
+        firstName,
+        lastName,
+        otherName,
+        email,
+        phone,
+        password,
+      });
+
+      if (!success) {
+        console.error("Error adding student:", error, details);
+        toast.error(`Failed to add student: ${error}`);
+        return;
+      }
+      console.log("Student added successfully:", data);
+
+      toast.success("Student added successfully!");
+
+      form.reset(); // ✅ This works because form is HTMLFormElement
+      setDate(undefined);
+      setSelectedSubjects([]);
+      setOpen(false);
+    } catch (error) {
+      toast.error("Something went wrong while submitting");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const toggleSubject = (subject: string) => {
-    setSelectedSubjects((prev) => (prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject]))
-  }
+    setSelectedSubjects((prev) =>
+      prev.includes(subject)
+        ? prev.filter((s) => s !== subject)
+        : [...prev, subject]
+    );
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -75,7 +119,8 @@ export function AddStudentDialog({ children }: AddStudentDialogProps) {
         <DialogHeader>
           <DialogTitle>Add New Student</DialogTitle>
           <DialogDescription>
-            Fill in the student information below. All fields marked with * are required.
+            Fill in the student information below. All fields marked with * are
+            required.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -87,6 +132,10 @@ export function AddStudentDialog({ children }: AddStudentDialogProps) {
             <div className="space-y-2">
               <Label htmlFor="lastName">Last Name *</Label>
               <Input id="lastName" name="lastName" required />
+            </div>
+            <div className="space-y-2 col-span-full">
+              <Label htmlFor="otherName">Other Name</Label>
+              <Input id="otherName" name="otherName" />
             </div>
           </div>
 
@@ -100,80 +149,26 @@ export function AddStudentDialog({ children }: AddStudentDialogProps) {
               <Input id="phone" name="phone" type="tel" />
             </div>
           </div>
-
           <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label>Date of Birth *</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn("w-full justify-start text-left font-normal", !date && "text-muted-foreground")}
-                  >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {date ? date.toLocaleDateString() : "Pick a date"}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
-                </PopoverContent>
-              </Popover>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="grade">Grade *</Label>
-              <Select name="grade" required>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select grade" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (
-                    <SelectItem key={grade} value={grade.toString()}>
-                      Grade {grade}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="address">Address</Label>
-            <Textarea id="address" name="address" rows={2} />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="guardian">Guardian Name</Label>
-              <Input id="guardian" name="guardian" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="guardianPhone">Guardian Phone</Label>
-              <Input id="guardianPhone" name="guardianPhone" type="tel" />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>Subjects</Label>
-            <div className="grid grid-cols-3 gap-2">
-              {subjects.map((subject) => (
-                <div key={subject} className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    id={subject}
-                    checked={selectedSubjects.includes(subject)}
-                    onChange={() => toggleSubject(subject)}
-                    className="rounded border-gray-300"
-                  />
-                  <Label htmlFor={subject} className="text-sm font-normal">
-                    {subject}
-                  </Label>
-                </div>
-              ))}
+            <div className="space-y-2 col-span-full">
+              <Label htmlFor="passowrd">Password *</Label>
+              <Input
+                id="password"
+                name="passowrd"
+                type="text"
+                required
+                defaultValue={"student@123"}
+                disabled
+              />
             </div>
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </Button>
             <Button type="submit" disabled={isLoading}>
@@ -183,5 +178,5 @@ export function AddStudentDialog({ children }: AddStudentDialogProps) {
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

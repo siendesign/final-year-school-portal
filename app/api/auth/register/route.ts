@@ -14,6 +14,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    
+
     const user = await registerUser(userData);
 
     return NextResponse.json(

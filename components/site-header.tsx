@@ -16,6 +16,12 @@ export function SiteHeader() {
       return "Tutors";
     } else if (pathname.startsWith("/login")) {
       return "Login";
+    } else if (pathname.startsWith("/app/student-dashboard")) {
+      return "Dashboard";
+    } else if (pathname.startsWith("/app/tutor-dashboard")) {
+      return "Dashboard";
+    }else if (pathname.startsWith("/app/student-registration")) {
+      return "Registration";
     }
     return "Documents"; // Default title
   };
@@ -27,7 +33,7 @@ export function SiteHeader() {
           orientation="vertical"
           className="mx-2 data-[orientation=vertical]:h-4"
         />
-        <h1 className="text-base font-medium">{getPageTitle()}</h1>
+        <h1 className="text-base font-semibold">{getPageTitle()}</h1>
       </div>
     </header>
   );

@@ -1,0 +1,286 @@
+{
+  "timeSlots": [
+    { "id": "08:00", "label": "8:00 AM", "value": "08:00" },
+    { "id": "08:30", "label": "8:30 AM", "value": "08:30" },
+    { "id": "09:00", "label": "9:00 AM", "value": "09:00" },
+    { "id": "09:30", "label": "9:30 AM", "value": "09:30" },
+    { "id": "10:00", "label": "10:00 AM", "value": "10:00" },
+    { "id": "10:30", "label": "10:30 AM", "value": "10:30" },
+    { "id": "11:00", "label": "11:00 AM", "value": "11:00" },
+    { "id": "11:30", "label": "11:30 AM", "value": "11:30" },
+    { "id": "12:00", "label": "12:00 PM", "value": "12:00" },
+    { "id": "12:30", "label": "12:30 PM", "value": "12:30" },
+    { "id": "13:00", "label": "1:00 PM", "value": "13:00" },
+    { "id": "13:30", "label": "1:30 PM", "value": "13:30" },
+    { "id": "14:00", "label": "2:00 PM", "value": "14:00" },
+    { "id": "14:30", "label": "2:30 PM", "value": "14:30" },
+    { "id": "15:00", "label": "3:00 PM", "value": "15:00" },
+    { "id": "15:30", "label": "3:30 PM", "value": "15:30" },
+    { "id": "16:00", "label": "4:00 PM", "value": "16:00" },
+    { "id": "16:30", "label": "4:30 PM", "value": "16:30" },
+    { "id": "17:00", "label": "5:00 PM", "value": "17:00" },
+    { "id": "17:30", "label": "5:30 PM", "value": "17:30" },
+    { "id": "18:00", "label": "6:00 PM", "value": "18:00" }
+  ],
+  "days": [
+    { "id": "monday", "label": "Monday", "short": "Mon" },
+    { "id": "tuesday", "label": "Tuesday", "short": "Tue" },
+    { "id": "wednesday", "label": "Wednesday", "short": "Wed" },
+    { "id": "thursday", "label": "Thursday", "short": "Thu" },
+    { "id": "friday", "label": "Friday", "short": "Fri" },
+    { "id": "saturday", "label": "Saturday", "short": "Sat" },
+    { "id": "sunday", "label": "Sunday", "short": "Sun" }
+  ],
+  "scheduledCourses": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "courseCode": "CS101",
+      "courseName": "Introduction to Programming",
+      "instructor": "Dr. James Wilson",
+      "room": "CS-201",
+      "department": "Computer Science",
+      "credits": 3,
+      "capacity": 30,
+      "enrolled": 28,
+      "color": "#3b82f6",
+      "schedule": [
+        {
+          "day": "monday",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "duration": 60
+        },
+        {
+          "day": "wednesday",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "duration": 60
+        },
+        {
+          "day": "friday",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "duration": 60
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "courseId": 2,
+      "courseCode": "CS201",
+      "courseName": "Data Structures and Algorithms",
+      "instructor": "Dr. Lisa Park",
+      "room": "CS-203",
+      "department": "Computer Science",
+      "credits": 4,
+      "capacity": 25,
+      "enrolled": 23,
+      "color": "#10b981",
+      "schedule": [
+        {
+          "day": "tuesday",
+          "startTime": "14:00",
+          "endTime": "15:30",
+          "duration": 90
+        },
+        {
+          "day": "thursday",
+          "startTime": "14:00",
+          "endTime": "15:30",
+          "duration": 90
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "courseId": 3,
+      "courseCode": "MATH101",
+      "courseName": "Calculus I",
+      "instructor": "Dr. Robert Kim",
+      "room": "MATH-101",
+      "department": "Mathematics",
+      "credits": 4,
+      "capacity": 35,
+      "enrolled": 32,
+      "color": "#f59e0b",
+      "schedule": [
+        {
+          "day": "monday",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "duration": 60
+        },
+        {
+          "day": "wednesday",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "duration": 60
+        },
+        {
+          "day": "friday",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "duration": 60
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "courseId": 4,
+      "courseCode": "PHYS101",
+      "courseName": "General Physics I",
+      "instructor": "Dr. Amanda Foster",
+      "room": "PHYS-201",
+      "department": "Physics",
+      "credits": 4,
+      "capacity": 20,
+      "enrolled": 18,
+      "color": "#8b5cf6",
+      "schedule": [
+        {
+          "day": "tuesday",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "duration": 90
+        },
+        {
+          "day": "thursday",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "duration": 90
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "courseId": 5,
+      "courseCode": "CS301",
+      "courseName": "Database Systems",
+      "instructor": "Dr. James Wilson",
+      "room": "CS-202",
+      "department": "Computer Science",
+      "credits": 3,
+      "capacity": 25,
+      "enrolled": 22,
+      "color": "#ef4444",
+      "schedule": [
+        {
+          "day": "tuesday",
+          "startTime": "10:00",
+          "endTime": "11:30",
+          "duration": 90
+        },
+        {
+          "day": "thursday",
+          "startTime": "10:00",
+          "endTime": "11:30",
+          "duration": 90
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "CS-201",
+      "name": "CS-201",
+      "building": "Computer Science Building",
+      "capacity": 30,
+      "type": "Lecture Hall",
+      "equipment": ["Projector", "Whiteboard", "Computer"]
+    },
+    {
+      "id": "CS-202",
+      "name": "CS-202",
+      "building": "Computer Science Building",
+      "capacity": 25,
+      "type": "Computer Lab",
+      "equipment": ["Computers", "Projector", "Whiteboard"]
+    },
+    {
+      "id": "CS-203",
+      "name": "CS-203",
+      "building": "Computer Science Building",
+      "capacity": 25,
+      "type": "Lecture Hall",
+      "equipment": ["Projector", "Whiteboard"]
+    },
+    {
+      "id": "MATH-101",
+      "name": "MATH-101",
+      "building": "Mathematics Building",
+      "capacity": 35,
+      "type": "Lecture Hall",
+      "equipment": ["Projector", "Whiteboard", "Document Camera"]
+    },
+    {
+      "id": "PHYS-201",
+      "name": "PHYS-201",
+      "building": "Physics Building",
+      "capacity": 20,
+      "type": "Laboratory",
+      "equipment": ["Lab Equipment", "Projector", "Whiteboard"]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "dr-james-wilson",
+      "name": "Dr. James Wilson",
+      "department": "Computer Science",
+      "email": "j.wilson@university.edu",
+      "maxHours": 20
+    },
+    {
+      "id": "dr-lisa-park",
+      "name": "Dr. Lisa Park",
+      "department": "Computer Science",
+      "email": "l.park@university.edu",
+      "maxHours": 18
+    },
+    {
+      "id": "dr-robert-kim",
+      "name": "Dr. Robert Kim",
+      "department": "Mathematics",
+      "email": "r.kim@university.edu",
+      "maxHours": 22
+    },
+    {
+      "id": "dr-amanda-foster",
+      "name": "Dr. Amanda Foster",
+      "department": "Physics",
+      "email": "a.foster@university.edu",
+      "maxHours": 16
+    }
+  ],
+  "departments": [
+    { "id": 1, "name": "Computer Science", "code": "CS", "color": "#3b82f6" },
+    { "id": 2, "name": "Mathematics", "code": "MATH", "color": "#f59e0b" },
+    { "id": 3, "name": "Physics", "code": "PHYS", "color": "#8b5cf6" }
+  ],
+  "unscheduledCourses": [
+    {
+      "id": 6,
+      "code": "CS401",
+      "name": "Software Engineering",
+      "department": "Computer Science",
+      "instructor": "Dr. Lisa Park",
+      "credits": 3,
+      "capacity": 20,
+      "duration": 90,
+      "preferredDays": ["tuesday", "thursday"],
+      "preferredTimes": ["14:00", "15:30"]
+    },
+    {
+      "id": 7,
+      "code": "MATH201",
+      "name": "Calculus II",
+      "department": "Mathematics",
+      "instructor": "Dr. Robert Kim",
+      "credits": 4,
+      "capacity": 30,
+      "duration": 60,
+      "preferredDays": ["monday", "wednesday", "friday"],
+      "preferredTimes": ["11:00", "12:00"]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "course": {
+    "id": "MATH301",
+    "name": "Advanced Mathematics",
+    "code": "MATH301",
+    "credits": 4,
+    "semester": "Fall 2024",
+    "totalSessions": 45,
+    "completedSessions": 28
+  },
+  "students": [
+    {
+      "id": "STU001",
+      "studentId": "2024001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@email.com",
+      "profileImage": "/placeholder.svg?height=40&width=40",
+      "enrollmentDate": "2024-08-15",
+      "currentGrade": 87.5,
+      "finalGrade": null,
+      "status": "Active",
+      "attendanceRate": 92.3,
+      "attendanceCount": {
+        "present": 26,
+        "absent": 2,
+        "late": 0,
+        "excused": 0
+      },
+      "assignments": {
+        "submitted": 8,
+        "total": 10,
+        "averageScore": 85.2
+      },
+      "exams": {
+        "completed": 2,
+        "total": 3,
+        "averageScore": 89.5
+      },
+      "participation": 8.5,
+      "lastActivity": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": "STU002",
+      "studentId": "2024002",
+      "firstName": "Emily",
+      "lastName": "Johnson",
+      "email": "emily.johnson@email.com",
+      "profileImage": "/placeholder.svg?height=40&width=40",
+      "enrollmentDate": "2024-08-15",
+      "currentGrade": 91.2,
+      "finalGrade": null,
+      "status": "Active",
+      "attendanceRate": 96.4,
+      "attendanceCount": {
+        "present": 27,
+        "absent": 1,
+        "late": 0,
+        "excused": 0
+      },
+      "assignments": {
+        "submitted": 10,
+        "total": 10,
+        "averageScore": 92.8
+      },
+      "exams": {
+        "completed": 2,
+        "total": 3,
+        "averageScore": 94.0
+      },
+      "participation": 9.2,
+      "lastActivity": "2024-01-15T14:20:00Z"
+    },
+    {
+      "id": "STU003",
+      "studentId": "2024003",
+      "firstName": "Michael",
+      "lastName": "Brown",
+      "email": "michael.brown@email.com",
+      "profileImage": "/placeholder.svg?height=40&width=40",
+      "enrollmentDate": "2024-08-15",
+      "currentGrade": 73.8,
+      "finalGrade": null,
+      "status": "At Risk",
+      "attendanceRate": 78.6,
+      "attendanceCount": {
+        "present": 22,
+        "absent": 5,
+        "late": 1,
+        "excused": 0
+      },
+      "assignments": {
+        "submitted": 6,
+        "total": 10,
+        "averageScore": 71.5
+      },
+      "exams": {
+        "completed": 2,
+        "total": 3,
+        "averageScore": 68.5
+      },
+      "participation": 6.8,
+      "lastActivity": "2024-01-12T09:15:00Z"
+    },
+    {
+      "id": "STU004",
+      "studentId": "2024004",
+      "firstName": "Sarah",
+      "lastName": "Davis",
+      "email": "sarah.davis@email.com",
+      "profileImage": "/placeholder.svg?height=40&width=40",
+      "enrollmentDate": "2024-08-15",
+      "currentGrade": 95.3,
+      "finalGrade": "A",
+      "status": "Excellent",
+      "attendanceRate": 100.0,
+      "attendanceCount": {
+        "present": 28,
+        "absent": 0,
+        "late": 0,
+        "excused": 0
+      },
+      "assignments": {
+        "submitted": 10,
+        "total": 10,
+        "averageScore": 96.7
+      },
+      "exams": {
+        "completed": 2,
+        "total": 3,
+        "averageScore": 97.5
+      },
+      "participation": 9.8,
+      "lastActivity": "2024-01-15T16:45:00Z"
+    },
+    {
+      "id": "STU005",
+      "studentId": "2024005",
+      "firstName": "David",
+      "lastName": "Wilson",
+      "email": "david.wilson@email.com",
+      "profileImage": "/placeholder.svg?height=40&width=40",
+      "enrollmentDate": "2024-08-15",
+      "currentGrade": 82.1,
+      "finalGrade": null,
+      "status": "Active",
+      "attendanceRate": 89.3,
+      "attendanceCount": {
+        "present": 25,
+        "absent": 2,
+        "late": 1,
+        "excused": 0
+      },
+      "assignments": {
+        "submitted": 9,
+        "total": 10,
+        "averageScore": 80.4
+      },
+      "exams": {
+        "completed": 2,
+        "total": 3,
+        "averageScore": 85.0
+      },
+      "participation": 8.0,
+      "lastActivity": "2024-01-14T11:30:00Z"
+    }
+  ],
+  "attendanceSessions": [
+    {
+      "id": "session_001",
+      "date": "2024-01-15",
+      "topic": "Differential Equations",
+      "type": "Lecture",
+      "duration": 90,
+      "isCompleted": true
+    },
+    {
+      "id": "session_002",
+      "date": "2024-01-17",
+      "topic": "Integration Techniques",
+      "type": "Tutorial",
+      "duration": 90,
+      "isCompleted": true
+    },
+    {
+      "id": "session_003",
+      "date": "2024-01-19",
+      "topic": "Advanced Calculus Review",
+      "type": "Lecture",
+      "duration": 90,
+      "isCompleted": false
+    }
+  ],
+  "gradeScale": [
+    { "grade": "A+", "min": 97, "max": 100, "gpa": 4.0 },
+    { "grade": "A", "min": 93, "max": 96, "gpa": 4.0 },
+    { "grade": "A-", "min": 90, "max": 92, "gpa": 3.7 },
+    { "grade": "B+", "min": 87, "max": 89, "gpa": 3.3 },
+    { "grade": "B", "min": 83, "max": 86, "gpa": 3.0 },
+    { "grade": "B-", "min": 80, "max": 82, "gpa": 2.7 },
+    { "grade": "C+", "min": 77, "max": 79, "gpa": 2.3 },
+    { "grade": "C", "min": 73, "max": 76, "gpa": 2.0 },
+    { "grade": "C-", "min": 70, "max": 72, "gpa": 1.7 },
+    { "grade": "D", "min": 60, "max": 69, "gpa": 1.0 },
+    { "grade": "F", "min": 0, "max": 59, "gpa": 0.0 }
+  ]
+}

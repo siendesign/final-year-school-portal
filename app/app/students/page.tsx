@@ -1,3 +1,4 @@
+"use client";
 import { StudentsTable } from "@/components/students-table";
 import {
   Card,
@@ -8,8 +9,28 @@ import {
 } from "@/components/ui/card";
 
 import studentsData from "./data.json";
+import { getStudents } from "@/controllers/students";
+import { use, useEffect, useState } from "react";
 
 export default function StudentsPage() {
+  const [data, setData] = useState([]);
+
+  const fetchStudents = async () => {
+    const student = await getStudents();
+    if (!student.success) {
+      console.error("Failed to fetch students:", student.error);
+      return [];
+    }
+
+    console.log("Fetched students:", student.data);
+    setData(student.data);
+    return student.data;
+  };
+
+  useEffect(() => {
+    fetchStudents();
+  }, []);
+
   return (
     <div className="container mx-auto py-6 space-y-6 px-6">
       <div className="flex items-center justify-between">
@@ -29,7 +50,7 @@ export default function StudentsPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{studentsData.length}</div>
+            <div className="text-2xl font-bold">{data.length}</div>
             <p className="text-xs text-muted-foreground">+2 from last month</p>
           </CardContent>
         </Card>
@@ -85,7 +106,7 @@ export default function StudentsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <StudentsTable data={studentsData} />
+          <StudentsTable data={data} />
         </CardContent>
       </Card>
     </div>

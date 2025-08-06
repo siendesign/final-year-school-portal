@@ -70,7 +70,73 @@ export const tutorSchema = z.object({
   studentsCount: z.number(),
 })
 
-type Tutor = z.infer<typeof tutorSchema>
+
+export const TutorSchema = z.object({
+  id: z.number(),
+  tutorId: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string().email(),
+  phone: z.string(),
+  dateOfBirth: z.string().datetime(),
+  status: z.enum(["ACTIVE", "INACTIVE", "SUSPENDED", "TERMINATED"]).optional(), // adjust to actual enum values
+  hireDate: z.string().datetime(),
+  department: z.string(),
+  departmentId: z.number(),
+  qualification: z.string(),
+  experience: z.string(),
+  salary: z.string(),
+  address: z.string(),
+  emergencyContact: z.string(),
+  emergencyPhone: z.string(),
+  rating: z.number(),
+  studentsCount: z.number(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+  userId: z.number(),
+
+  user: z.object({
+    id: z.number(),
+    email: z.string().email(),
+    role: z.enum(["TUTOR", "ADMIN", "STUDENT"]), // adjust to match your UserRole enum
+    isActive: z.boolean(),
+    emailVerified: z.boolean(),
+    lastLogin: z.string().datetime().nullable(),
+    createdAt: z.string().datetime(),
+  }),
+
+  departmentRef: z.object({
+    id: z.number(),
+    name: z.string(),
+    code: z.string(),
+    description: z.string(),
+  }),
+
+  classes: z.array(
+    z.object({
+      id: z.number(),
+      classCode: z.string(),
+      className: z.string(),
+      description: z.string(),
+      credits: z.number(),
+      capacity: z.number(),
+      enrolled: z.number(),
+      semester: z.string(),
+      year: z.number(),
+      startDate: z.string().datetime(),
+      endDate: z.string().datetime(),
+      schedule: z.string(),
+      location: z.string(),
+      status: z.string(), // optionally use z.enum([...])
+    })
+  ),
+
+  students: z.array(z.any()), // update if student shape is known
+  specializations: z.array(z.any()), // update if known
+  subjects: z.array(z.any()), // update if known
+});
+
+type Tutor = z.infer<typeof TutorSchema>
 
 const columns: ColumnDef<Tutor>[] = [
   {
@@ -101,6 +167,7 @@ const columns: ColumnDef<Tutor>[] = [
     accessorKey: "firstName",
     header: "Name",
     cell: ({ row }) => (
+      // <div className=""></div>
       <ViewTutorDialog tutor={row.original}>
         <Button variant="link" className="h-auto p-0 text-left font-medium">
           {row.getValue("firstName")} {row.original.lastName}
@@ -118,27 +185,27 @@ const columns: ColumnDef<Tutor>[] = [
     header: "Department",
     cell: ({ row }) => <Badge variant="outline">{row.getValue("department")}</Badge>,
   },
-  {
-    accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => {
-      const status = row.getValue("status") as string
-      return (
-        <Badge
-          variant={status === "Active" ? "default" : "secondary"}
-          className={
-            status === "Active"
-              ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
-              : status === "On Leave"
-                ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
-                : ""
-          }
-        >
-          {status}
-        </Badge>
-      )
-    },
-  },
+  // {
+  //   accessorKey: "status",
+  //   header: "Status",
+  //   cell: ({ row }) => {
+  //     const status = row.getValue("status") as string
+  //     return (
+  //       <Badge
+  //         variant={status === "Active" ? "default" : "secondary"}
+  //         className={
+  //           status === "Active"
+  //             ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+  //             : status === "On Leave"
+  //               ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
+  //               : ""
+  //         }
+  //       >
+  //         {status}
+  //       </Badge>
+  //     )
+  //   },
+  // },
   {
     accessorKey: "rating",
     header: "Rating",
@@ -166,15 +233,15 @@ const columns: ColumnDef<Tutor>[] = [
     },
   },
   {
-    accessorKey: "subjects",
+    accessorKey: "classes",
     header: "Subjects",
     cell: ({ row }) => {
-      const subjects = row.getValue("subjects") as string[]
+      const subjects = row.getValue("classes") as any[]
       return (
         <div className="flex flex-wrap gap-1">
-          {subjects.slice(0, 2).map((subject) => (
-            <Badge key={subject} variant="outline" className="text-xs">
-              {subject}
+          {subjects.slice(0, 2).map((subject, index) => (
+            <Badge key={index} variant="outline" className="text-xs">
+              {subject.className} ({subject.classCode})
             </Badge>
           ))}
           {subjects.length > 2 && (
@@ -243,6 +310,7 @@ export function TutorsTable({ data }: TutorsTableProps) {
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState({})
 
+
   const table = useReactTable({
     data,
     columns,
@@ -275,7 +343,7 @@ export function TutorsTable({ data }: TutorsTableProps) {
               className="pl-8 max-w-sm"
             />
           </div>
-          <Select
+          {/* <Select
             value={(table.getColumn("status")?.getFilterValue() as string) ?? ""}
             onValueChange={(value) => table.getColumn("status")?.setFilterValue(value === "all" ? "" : value)}
           >
@@ -288,7 +356,7 @@ export function TutorsTable({ data }: TutorsTableProps) {
               <SelectItem value="On Leave">On Leave</SelectItem>
               <SelectItem value="Inactive">Inactive</SelectItem>
             </SelectContent>
-          </Select>
+          </Select> */}
           <Select
             value={(table.getColumn("department")?.getFilterValue() as string) ?? ""}
             onValueChange={(value) => table.getColumn("department")?.setFilterValue(value === "all" ? "" : value)}

@@ -1,0 +1,48 @@
+{
+  "assignedTutor": {
+    "id": 1,
+    "tutorId": "TUT001",
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@school.edu",
+    "status": "Pending Setup",
+    "hireDate": "2024-01-15",
+    "department": "Mathematics",
+    "assignedSubjects": ["Advanced Mathematics", "Calculus", "Statistics"],
+    "invitedBy": "Dr. Sarah Johnson",
+    "inviteDate": "2024-01-10"
+  },
+  "availableQualifications": [
+    "Bachelor's Degree",
+    "Master's Degree",
+    "PhD",
+    "Professional Certificate",
+    "Teaching License",
+    "Industry Certification"
+  ],
+  "availableSpecializations": [
+    "Advanced Mathematics",
+    "Applied Mathematics",
+    "Mathematical Modeling",
+    "Statistics and Probability",
+    "Calculus and Analysis",
+    "Discrete Mathematics",
+    "Linear Algebra",
+    "Number Theory",
+    "Mathematical Physics",
+    "Computational Mathematics"
+  ],
+  "timeSlots": [
+    "08:00 - 09:00",
+    "09:00 - 10:00",
+    "10:00 - 11:00",
+    "11:00 - 12:00",
+    "12:00 - 13:00",
+    "13:00 - 14:00",
+    "14:00 - 15:00",
+    "15:00 - 16:00",
+    "16:00 - 17:00",
+    "17:00 - 18:00"
+  ],
+  "daysOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+}
